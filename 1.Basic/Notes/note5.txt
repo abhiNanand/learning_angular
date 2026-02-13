@@ -1,0 +1,74 @@
+Templates
+Component templates aren't just static HTML— they can use data from your component class and set up handlers for user interaction.
+
+@Component({
+  selector: 'user-profile',
+  template: `<h1>Profile for {{ userName() }}</h1>`,
+})
+export class UserProfile {
+  userName = signal('pro_programmer_123');
+}
+
+
+Setting dynamic properties and attributes
+-----------------------------------------
+
+link
+Angular supports binding dynamic values into DOM properties with square brackets:
+
+@Component({
+  /*...*/
+  // Set the `disabled` property of the button based on the value of `isValidUserId`.
+  template: `<button [disabled]="!isValidUserId()">Save changes</button>`,
+})
+export class UserProfile {
+  isValidUserId = signal(false);
+}
+check
+You can also bind to HTML attributes by prefixing the attribute name with attr.:
+
+<!-- Bind the `role` attribute on the `<ul>` element to value of `listRole`. -->
+<ul [attr.role]="listRole()"></ul>
+check
+Angular automatically updates DOM properties and attributes when the bound value changes.
+
+
+Handling user interaction
+-------------------------
+
+Angular lets you add event listeners to an element in your template with parentheses:
+@Component({
+  /*...*/
+  // Add an 'click' event handler that calls the `cancelSubscription` method.
+  template: `<button (click)="cancelSubscription()">Cancel subscription</button>`,
+})
+export class UserProfile {
+  /* ... */
+  cancelSubscription() {
+    /* Your event handling code goes here. */
+  }
+}
+
+===========================================
+
+Control flow with @if and @for
+<h1>User profile</h1>
+@if (isAdmin()) {
+  <h2>Admin settings</h2>
+  <!-- ... -->
+} @else {
+  <h2>User settings</h2>
+  <!-- ... -->
+}
+
+
+You can repeat part of a template multiple times with Angular's @for block:
+
+<h1>User profile</h1>
+<ul class="user-badge-list">
+  @for (badge of badges(); track badge.id) {
+    <li class="user-badge">{{ badge.name }}</li>
+  }
+</ul>
+
+

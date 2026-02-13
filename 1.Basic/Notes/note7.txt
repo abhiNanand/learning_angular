@@ -1,0 +1,206 @@
+What is dependecy Injection
+Dependency Injection is a design pattern where a class receives its dependencies from an external source rather than creating them itself, promoting loose coupling and better testability.
+
+- When you need to share logic between components
+-  dependency injection - allows you to create a “service” which allows you to inject code into components while managing it from a single source.
+
+
+🎯 First Understand “Dependency”
+
+Suppose you have:
+
+class Car {
+  engine = new Engine();
+}
+
+
+Here:
+
+Car depends on Engine
+
+So Engine is a dependency
+
+Problem:
+
+Car tightly connected to Engine
+
+Hard to test
+Hard to change
+
+❌ Without Dependency Injection
+class Car {
+  engine = new Engine();
+
+  start() {
+    this.engine.run();
+  }
+}
+Car is directly creating Engine.
+
+This is called tight coupling.
+
+✅ With Dependency Injection
+class Car {
+  constructor(private engine: Engine) {}
+
+  start() {
+    this.engine.run();
+  }
+}
+
+
+Now:
+
+Car does NOT create Engine
+
+Engine is injected from outside
+
+Much cleaner.
+
+🚀 How Angular Does It
+
+In Angular, DI is built-in.
+
+Example:
+
+@Injectable({ providedIn: 'root' })
+export class LoggerService {
+  log(message: string) {
+    console.log(message);
+  }
+}
+
+
+Now inject it:
+
+@Component({...})
+export class UserProfile {
+
+  constructor(private logger: LoggerService) {}
+
+  save() {
+    this.logger.log("Saved!");
+  }
+}
+
+
+Angular automatically:
+
+Creates LoggerService
+
+Injects it into constructor
+
+Manages its lifecycle
+
+You didn’t use new LoggerService().
+
+🧠 Why Dependency Injection Is Powerful?
+
+✔ Loose coupling
+✔ Easier testing
+✔ Reusability
+✔ Better architecture
+✔ Centralized object management
+
+🔥 Real-Life Analogy
+
+Think of dependency injection like ordering food.
+
+You don’t go to kitchen and cook.
+
+You just say:
+
+I need pizza.
+
+Restaurant gives it to you.
+
+You don’t care how it was made.
+
+Angular DI works same way.
+
+🧩 Who Creates the Dependency?
+
+Angular has something called:
+
+👉 Injector
+
+Injector:
+
+Creates services
+
+Stores them
+
+Provides them when needed
+
+🎯 Interview-Level Definition
+
+If interviewer asks:
+
+What is Dependency Injection?
+
+Answer:
+
+Dependency Injection is a design pattern where a class receives its dependencies from an external source rather than creating them itself, promoting loose coupling and better testability.
+
+Strong answer.
+
+⚡ Very Important For Angular
+
+Angular heavily uses DI for:
+
+Services
+
+HttpClient
+
+Router
+
+Guards
+
+Interceptors
+
+Without DI → Angular doesn’t exist 😄
+
+If you want next, I can explain:
+
+👉 How Angular injector actually works internally (hierarchical injector concept).
+
+==================================================================================
+
+What are services. 
+Service are the reusable piece of code that can be injected. 
+
+Similar to defining a component, services are comprised of the following:
+
+A TypeScript decorator that declares the class as an Angular service via @Injectable and allows you to define what part of the application can access the service via the providedIn property (which is typically 'root') to allow a service to be accessed anywhere within the application.
+A TypeScript class that defines the desired code that will be accessible when the service is injected
+Here is an example of a Calculator service.
+
+import {Injectable} from '@angular/core';
+@Injectable({providedIn: 'root'})
+export class Calculator {
+  add(x: number, y: number) {
+    return x + y;
+  }
+}
+
+==============================================================================================
+How to use a service
+link
+When you want to use a service in a component, you need to:
+
+Import the service
+Declare a class field where the service is injected. Assign the class field to the result of the call of the built-in function inject which creates the service
+Here’s what it might look like in the Receipt component:
+
+import {Component, inject} from '@angular/core';
+import {Calculator} from './calculator';
+@Component({
+  selector: 'app-receipt',
+  template: `<h1>The total is {{ totalCost }}</h1>`,
+})
+export class Receipt {
+  private calculator = inject(Calculator);
+  totalCost = this.calculator.add(50, 25);
+}
+check
+In this example, the Calculator is being used by calling the Angular function inject and passing in the service to it.

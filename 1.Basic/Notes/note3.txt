@@ -1,2 +1,73 @@
-Prerequisites- classes, typescript, typescript decorator 
-TypeScript basics:
+Components
+----------
+
+1.Components are the fundamental building block of angular. Each component represent a part of a
+  webpage.  Organizing an application into components helps provide structure to your project, clearly separating code into specific parts that are easy to maintain and grow over time.
+
+2. Main parts of component
+   1. html template
+   2. css selector 
+   3. class: A TypeScript class with behaviors, such as handling user input or making requests to a server. 
+   4. component decorator - contains some configuration used by Angular.
+
+3. Here is a simplified example of a UserProfile component.
+   //user.profile.ts 
+   @Component({
+    selector: 'user-profile',
+    template: `
+      <h1> User Profile </h1>
+      <p> this is user profile</h1>
+    `,
+    styles: `
+    h1 {
+      font-size: 3em;
+    },
+   });
+
+   export class UserProfile{
+    // write component code logic here. 
+   }
+
+
+
+   ========================================
+
+Separating HTML and CSS into separate files
+--------------------------------------------
+
+@Component({
+  selector: 'user-profile',
+  templateUrl: 'user-profile.html',
+  styleUrl: 'user-profile.css',
+})
+export class UserProfile {
+  // Component behavior is defined in here
+}
+
+<!-- user-profile.html -->
+<h1>User profile</h1>
+<p>This is the user profile page</p>
+check
+
+/* user-profile.css */
+h1 {
+  font-size: 3em;
+}
+
+How to user imported component 
+------------------------------
+
+// user-profile.ts
+import {ProfilePhoto} from 'profile-photo.ts';
+@Component({
+  selector: 'user-profile',
+  imports: [ProfilePhoto],
+  template: `
+    <h1>User profile</h1>
+    <profile-photo />
+    <p>This is the user profile page</p>
+  `,
+})
+export class UserProfile {
+  // Component behavior is defined in here
+}

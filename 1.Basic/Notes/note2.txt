@@ -30,3 +30,51 @@ Angular is a web framework that empowers developer to build fast, reliable appli
    b. start development server - ng serve
    c. ng generate component home or ng g c home 
    d. ng build - build for production
+
+   //Project structure
+   📦 1️⃣ node_modules/
+Contains:
+All installed dependencies
+Angular packages
+Third-party libraries
+❌ Never push this to Git.
+
+📦 2️⃣ package.json
+Contains:
+Project name
+Scripts
+Dependencies
+DevDependencies
+
+⚙️ 3️⃣ angular.json
+
+Very important file.
+
+This controls:
+Build configuration
+Assets
+Styles
+Output folder
+Project settings
+Think of it like:
+👉 Configuration center of Angular CLI.
+
+🧠 4️⃣ tsconfig.json
+TypeScript configuration file.
+Controls:
+Compiler options
+Strict mode
+Target version
+Path aliases
+
+5️⃣ src/ (Most Important Folder)
+This is where real development happens.
+ 📂 src/app/
+ This is your main application folder.
+
+ 🧩 What is app.component?
+ This is your root component.
+ 
+  src/main.ts
+  This is the entry point of Angular.
+  It bootstraps the application.

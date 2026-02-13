@@ -1,0 +1,95 @@
+signals
+-------
+1. In angular we use signals to create and manage state. 
+2. Signal is a variable in angular that update the ui when its value changes. 
+
+3. What Is State?
+   State = Data that can change over time and affects what the UI shows.
+
+Example 1. 
+
+import {signal} from "@angular/core";
+
+const firstName = signal("Morgan");
+
+//read value
+console.log(firstName());
+
+//change value 
+firstName.set('Jamie");
+
+// update can also cahnge value based on previous value;
+firstName.update((name)=>name.toUpperCase()); 
+
+Angular tracks where signals are read and when they're updated.
+The framework uses this information to do additional work, such as updating the DOM with new state. This ability to respond to changing signal values over time is known as (reactivity).
+
+signal return a function object that has set, update method.
+lets assume something like this 
+function signal(initialValue) {
+  let value = initialValue;
+
+  function getter() {
+    return value;
+  }
+
+  getter.set = function(newValue) {
+    value = newValue;
+  };
+
+  getter.update = function(fn) {
+    value = fn(value);
+  };
+
+  return getter;
+}
+=========================================================================================
+
+2. computed - it gives a new value based on signal value, it is read only it cannot change value. its values changes when signal values changes.
+example 
+import {signal, computed} from "@angular/core";
+const firstName = signal("morgan");
+const firstNameCaptialized = computed(()=>firstName.toUpperCase());
+console.log(firstNameCapitalized()); // MORGAN
+firstName.set('Jaime');
+console.log(firstNameCapitalized()); // JAIME
+
+==============================================================================
+
+Using signals in components
+---------------------------
+
+@Component({
+  /* ... */
+})
+export class UserProfile {
+  isTrial = signal(false);
+  isTrialExpired = signal(false);
+  showTrialDuration = computed(() => this.isTrial() && !this.isTrialExpired());
+  activateTrial() {
+    this.isTrial.set(true);
+  }
+}
+
+=============================================================
+
+🧠 What Is selector In Angular Component?
+
+In Angular,
+
+👉 selector is a html tag that represent your component.
+
+Simple words:
+
+Selector = Component ka custom HTML tag name
+
+🎯 Example
+@Component({
+  selector: 'app-home',
+  template: `<h1>Hello Home</h1>`
+})
+export class HomeComponent {}
+Here:
+selector: 'app-home'
+Means Angular will render this component wherever it finds:
+<app-home></app-home>
