@@ -1,0 +1,102 @@
+// What are Types in TypeScript?
+
+// Type batata hai ki variable me kis type ka data store hoga.
+
+// Example:
+
+let namee: string = "Abhishek";
+let age: number = 23;
+let isDeveloper: boolean = true;
+
+// Yaha:
+// string
+// number
+// boolean
+// ye sab types hain.
+
+// 🔹 1️⃣ Basic (Primitive) Types
+
+//✅ null & undefined
+let dataa: null = null;
+let value: undefined = undefined;
+
+//🔹 2️⃣ Array Types
+let numberss: number[] = [1, 2, 3];
+let names: string[] = ["A", "B", "C"];
+
+//ORR
+
+let numbers: Array<number> = [1, 2, 3];
+
+//🔹 3️⃣ Object Type
+let userr: { name: string; age: number } = {
+  name: "Abhishek",
+  age: 25,
+};
+
+///🔹 4️⃣ Function Type
+function add(a: number, b: number): number {
+  return a + b;
+}
+
+//Yaha:
+//🔹 5️⃣ Union Type
+//Ek variable multiple type le sakta hai.
+
+let id: number | string;
+
+id = 101;
+id = "ABC123";
+
+//🔹 6️⃣ Any Type (Avoid This ⚠️)
+let data: any = 10;
+data = "hello";
+data = true;
+
+//👉 any type checking hata deta hai. Production me avoid karo.
+
+//🔹 7️⃣ Tuple Type
+//Fixed length array with fixed types.
+
+let person: [string, number] = ["Abhishek", 25];
+
+//🔹 8️⃣ Enum
+enum Role {
+  Admin,
+  User,
+  Guest,
+}
+
+let userRole: Role = Role.Admin;
+
+//🔹 9️⃣ Interface (Most Important 🔥🔥)
+interface Userr {
+  name: string;
+  age: number;
+}
+
+let user: Userr = {
+  name: "Abhishek",
+  age: 25,
+};
+
+//🔹 🔟 Type Alias
+type User = {
+  name: string;
+  age: number;
+};
+
+// 🔥 Important Advanced Types (Interview Favourite)
+// Optional Property
+interface Useer {
+  name: string;
+  age?: number;
+}
+
+// Readonly
+interface Usery {
+  readonly id: number;
+}
+
+//Literal Type
+let statuss: "success" | "error";

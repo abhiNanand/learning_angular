@@ -1,0 +1,182 @@
+🔷 Decorators in TypeScript (Advanced Topic 🔥)
+    a. decorators is a function, that modify or extend class,method, property, paramater. 
+
+Simple words me:
+Decorator ek “wrapper” hai jo class ya function ke behavior ko enhance karta hai.
+
+⚠️ Important
+
+-Decorators use karne ke liye tsconfig.json me enable karna padta hai:
+-"experimentalDecorators": true
+
+🔹 1️⃣ Class Decorator
+Class ko modify karta hai.
+
+function Logger(constructor: Function){
+  console.log("class created", constructor.name);
+}
+
+@Logger
+class User{
+  constructor(){
+    console.log("User instance created");
+  }
+}
+
+Here class is passed as a function to logger. 
+output will be class created User; even if object is not created. 
+
+👉 @Logger decorator class ke upar lagta hai.
+
+Decorators are used to:
+
+👉 Add extra behavior to a class
+👉 Attach metadata
+👉 Modify or enhance a class without changing its code
+Reusable logic
+Instead of writing logging code inside every class,
+you attach a decorator once.
+
+🧩 Real World Example
+
+Imagine 20 classes.
+
+Without decorator:
+
+class A { console.log("Class A created") }
+class B { console.log("Class B created") }
+class C { console.log("Class C created") }
+
+
+Very messy.
+
+With decorator:
+
+@Logger
+class A {}
+
+@Logger
+class B {}
+
+@Logger
+class C {}
+
+
+Cleaner and reusable.
+
+🚀 Why Angular Uses Decorators
+
+Angular heavily depends on decorators.
+
+Example:
+
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html'
+})
+export class HomeComponent {}
+
+
+Here:
+
+@Component tells Angular:
+
+This class is a component
+
+This is its template
+
+This is its selector
+
+Without decorator, Angular wouldn’t know how to treat this class.
+
+2️⃣ Method Decorator
+
+Method ko modify karta hai.
+
+function LogMethod(
+  target: any,
+  propertyName: string,
+  descriptor: PropertyDescriptor
+) {
+  console.log("Method:", propertyName);
+}
+
+class User {
+  @LogMethod
+  greet() {
+    console.log("Hello");
+  }
+}
+
+🔹 3️⃣ Property Decorator
+
+Property pe apply hota hai.
+
+function LogProperty(target: any, propertyName: string) {
+  console.log("Property:", propertyName);
+}
+
+class User {
+  @LogProperty
+  name: string;
+}
+
+🔹 4️⃣ Parameter Decorator
+function LogParam(target: any, methodName: string, paramIndex: number) {
+  console.log("Parameter index:", paramIndex);
+}
+
+class User {
+  greet(@LogParam message: string) {
+    console.log(message);
+  }
+}
+
+🔥 Real World Example (Backend Style)
+
+Authentication check decorator:
+
+function AuthRequired(target: any, key: string, descriptor: PropertyDescriptor) {
+  const originalMethod = descriptor.value;
+
+  descriptor.value = function (...args: any[]) {
+    console.log("Checking authentication...");
+    return originalMethod.apply(this, args);
+  };
+}
+
+class UserController {
+  @AuthRequired
+  getProfile() {
+    console.log("Profile data");
+  }
+}
+
+
+👉 Ye method run hone se pehle auth check karega.
+
+🔥 Decorator Factory (Common in Frameworks)
+
+Kabhi kabhi decorator ko arguments dene hote hain.
+
+function Role(role: string) {
+  return function (constructor: Function) {
+    console.log("Role assigned:", role);
+  };
+}
+
+@Role("Admin")
+class AdminUser {}
+
+🔥 Real Framework Example
+
+Decorators heavily use hote hain:
+
+NestJS
+
+Angular
+
+Example (NestJS style):
+
+@Controller("users")
+class UserController {}

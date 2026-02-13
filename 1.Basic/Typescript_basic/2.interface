@@ -1,0 +1,27 @@
+//Interface is blueprint that tells about the structure of the object. 
+interface User {
+ readonly name: string;
+  age: number;
+}
+
+const user: User = {
+  name: "Abhishek",
+  age: 25
+};
+
+Function in Interface
+interface AddFunction {
+  (a: number, b: number): number;
+}
+const add: AddFunction = (x, y) => x + y;
+
+Interface with Array
+interface User {
+  name: string;
+}
+
+const users: User[] = [
+  { name: "A" },
+  { name: "B" }
+];
+

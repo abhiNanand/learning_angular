@@ -1,0 +1,2 @@
+Prerequisites- classes, typescript, typescript decorator 
+TypeScript basics:

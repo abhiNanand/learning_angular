@@ -1,0 +1,426 @@
+//Basic
+---
+
+# 🎯 10 Days Angular Crash Roadmap (Job Focused)
+
+Main assume kar raha hoon interview me ye topics pakka aayenge:
+
+* Components
+* Data Binding
+* Directives
+* Services
+* Dependency Injection
+* Routing
+* Forms (Reactive)
+* HTTP & API
+* RxJS basics
+* Lifecycle hooks
+* Basic project structure
+
+---
+
+## 📅 Day 1 – Angular Basics + Setup
+
+* Install Angular CLI
+* ng new project
+* Folder structure samjho
+* Component create karna
+* Module system samjho
+
+⏱ Target: 6–8 hrs
+
+---
+
+## 📅 Day 2 – Data Binding + Directives
+
+* Interpolation
+* Property binding
+* Event binding
+* Two way binding (ngModel)
+* *ngIf
+* *ngFor
+
+🎯 Mini task: simple counter + list render app
+
+---
+
+## 📅 Day 3 – Components Communication
+
+* @Input
+* @Output
+* EventEmitter
+* Parent-child communication
+
+React se compare karke samjho (props jaisa concept).
+
+---
+
+## 📅 Day 4 – Services + Dependency Injection
+
+* Service create karna
+* Injectable decorator
+* Singleton behavior
+* Constructor injection
+
+⚠️ DI interview me pakka puchte hain.
+
+---
+
+## 📅 Day 5 – Routing
+
+* RouterModule
+* routerLink
+* Route params
+* Lazy loading basic idea
+
+---
+
+## 📅 Day 6 – Forms (Very Important)
+
+* Template driven vs Reactive forms
+* FormGroup
+* FormControl
+* Validators
+
+🎯 Login + Registration form banao
+
+---
+
+## 📅 Day 7 – HTTP + API + RxJS
+
+* HttpClient
+* GET/POST
+* Observable kya hota hai
+* subscribe()
+* map operator basic
+
+⚠️ RxJS basic zaroor aana chahiye
+
+---
+
+## 📅 Day 8 – Lifecycle Hooks + Change Detection
+
+* ngOnInit
+* ngOnChanges
+* ngOnDestroy
+* Zone.js basic idea
+
+---
+
+## 📅 Day 9 – CRUD Mini Project
+
+Ek simple:
+
+* Product list
+* Add
+* Edit
+* Delete
+* Routing
+* Service based architecture
+
+---
+
+## 📅 Day 10 – Interview Revision
+
+* Angular vs React difference
+* DI explain karna
+* Observable vs Promise
+* Lifecycle hooks
+* Module vs Component
+* Decorators kya hote hain
+
+---
+
+# 💀 Realistic Difficulty Level
+
+| Background           | Difficulty |
+| -------------------- | ---------- |
+| Non JS dev           | Hard       |
+| Basic JS dev         | Medium     |
+| React + TS dev (Tum) | Manageable |
+
+---
+
+# 🚨 Important Warning
+
+Angular me:
+
+* Syntax heavy hota hai
+* Boilerplate zyada hota hai
+* Structure follow karna padta hai
+
+Tumhara biggest challenge hoga:
+👉 RxJS
+👉 DI deep concept
+
+================================================================
+
+//Advanced
+
+# 🧱 PHASE 1 – Foundation (Strong Base)
+
+## 1️⃣ Angular Introduction
+
+* Angular kya hai (Framework vs Library)
+* SPA concept
+* MVC / MVVM basics
+* Angular architecture overview
+
+## 2️⃣ TypeScript (Angular ke liye zaroori)
+
+* Types
+* Interfaces
+* Generics
+* Enums
+* Access modifiers
+* Decorators
+* OOP concepts
+
+⚠️ Tum React + TS jante ho, toh yeh fast ho jayega.
+
+---
+
+# 🏗 PHASE 2 – Angular Core Architecture
+
+## 3️⃣ Angular CLI
+
+* Installation
+* ng new
+* ng generate component/service/module
+* Environment config
+
+## 4️⃣ Project Structure
+
+* src folder
+* app module
+* main.ts
+* angular.json
+
+## 5️⃣ Modules
+
+* NgModule
+* Feature modules
+* Shared module
+* Core module
+* Lazy loading modules
+
+## 6️⃣ Components
+
+* Component decorator
+* Template
+* Styles
+* Selector
+* Inline vs external template
+
+---
+
+# 🔄 PHASE 3 – Templates & Data Flow
+
+
+## 7️⃣ Data Binding
+
+* Interpolation
+* Property binding
+* Event binding
+* Two way binding
+
+## 8️⃣ Directives
+
+* Structural (*ngIf, *ngFor, *ngSwitch)
+* Attribute directives
+* Custom directive banana
+
+## 9️⃣ Pipes
+
+* Built-in pipes
+* Custom pipe
+
+---
+
+# 🔁 PHASE 4 – Component Communication
+
+## 🔹 @Input
+
+## 🔹 @Output
+
+## 🔹 EventEmitter
+
+## 🔹 ViewChild
+
+## 🔹 Content projection (ng-content)
+
+---
+
+# 🧠 PHASE 5 – Dependency Injection & Services
+
+## 1️⃣ Services
+
+* Injectable decorator
+* Singleton service
+
+## 2️⃣ Dependency Injection
+
+* Constructor injection
+* Providers
+* providedIn: 'root'
+* Hierarchical injectors
+
+⚠️ DI Angular ka heart hai.
+
+---
+
+# 🛣 PHASE 6 – Routing
+
+* RouterModule
+* routerLink
+* Route params
+* Query params
+* Guards
+* Lazy loading
+* Child routes
+* Wildcard route
+
+---
+
+# 📝 PHASE 7 – Forms (Very Important)
+
+## Template Driven Forms
+
+* ngModel
+* Validators
+
+## Reactive Forms
+
+* FormGroup
+* FormControl
+* FormBuilder
+* Custom validator
+* Async validator
+
+⚠️ Interview me Reactive Forms jyada puchte hain.
+
+---
+
+# 🌐 PHASE 8 – HTTP & API Integration
+
+## HttpClient
+
+* GET
+* POST
+* PUT
+* DELETE
+* Interceptors
+* Error handling
+
+---
+
+# 🔥 PHASE 9 – RxJS (Must Master)
+
+* Observable
+* subscribe
+* pipe
+* map
+* filter
+* switchMap
+* BehaviorSubject
+* Subject
+* Async pipe
+
+⚠️ Angular bina RxJS samjhe incomplete hai.
+
+---
+
+# ⚙️ PHASE 10 – Lifecycle Hooks
+
+* ngOnInit
+* ngOnChanges
+* ngDoCheck
+* ngAfterViewInit
+* ngOnDestroy
+
+---
+
+# 🚀 PHASE 11 – Advanced Angular
+
+## Change Detection
+
+* Default strategy
+* OnPush strategy
+
+## View Encapsulation
+
+* Emulated
+* None
+* Shadow DOM
+
+## Dynamic Components
+
+## Angular Elements
+
+---
+
+# 📦 PHASE 12 – State Management
+
+* Service-based state
+* BehaviorSubject based store
+* NgRx basics
+
+  * Store
+  * Actions
+  * Reducer
+  * Effects
+
+---
+
+# ⚡ PHASE 13 – Performance Optimization
+
+* Lazy loading
+* TrackBy
+* OnPush
+* Memoization
+* Avoid unnecessary subscriptions
+
+---
+
+# 🧪 PHASE 14 – Testing
+
+* Unit testing
+* Jasmine
+* Karma
+* Component testing
+* Service testing
+
+---
+
+# 📤 PHASE 15 – Build & Deployment
+
+* Production build
+* Environment files
+* SSR (Angular Universal)
+* Deployment on:
+
+  * Firebase
+  * Vercel
+  * Netlify
+  * VPS
+
+---
+
+# 🏗 PHASE 16 – Real Project Structure (Enterprise Level)
+
+* Feature-based architecture
+* Core module
+* Shared module
+* Guards
+* Interceptors
+* Error handling strategy
+* Auth flow (JWT based)
+
+
+# ⏳ Time Estimate
+
+| Level                   | Time         |
+| ----------------------- | ------------ |
+| Basic                   | 2–3 weeks    |
+| Intermediate            | 1–1.5 months |
+| Strong production level | 2–3 months   |

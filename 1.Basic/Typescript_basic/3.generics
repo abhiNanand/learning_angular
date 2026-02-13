@@ -1,0 +1,42 @@
+🔷 Generics in TypeScript (Very Important 🔥)
+
+Generics ka matlab hota hai —
+👉 Flexible type banana jo different data types ke saath kaam kare without losing type safety.
+
+ek single code likh saktey hai sare data type ke leye. 
+
+Problem Without Generics
+function identity(value: string): string {
+  return value;
+}
+
+
+Ye sirf string ke liye kaam karega.
+
+Agar number ke liye chahiye:
+
+function identityNumber(value: number): number {
+  return value;
+}
+Ab duplicate code ho gaya ❌
+
+Solution: Generics ✅
+function identity<T>(value: T): T {
+  return value;
+}
+
+👉 Yaha T ek generic type hai.
+
+Use:
+
+identity<string>("Hello");
+identity<number>(100);
+identity<boolean>(true);
+
+🔹 Generics with Multiple Types
+function merge<T, U>(obj1: T, obj2: U): T & U {
+  return { ...obj1, ...obj2 };
+}
+
+const result = merge({ name: "Abhishek" }, { age: 25 });
+

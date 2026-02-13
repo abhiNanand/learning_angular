@@ -1,0 +1,32 @@
+1.What is angular?
+Angular is a web framework that empowers developer to build fast, reliable application. 
+
+2.Features that power your development
+  components, signals, server side rendering, Dependency injection, routing, forms
+
+3. Installation
+   a. install extension name Angular Language Service. 
+   b. node js
+   c. npm install -g @angular/cli  - @angular/cli is the Angular command
+      line interface. CLI = Tool that lets you control Angular from the terminal.-g means Global installation
+    d. ng new <project-name>   - create new project. 
+    e. cd <project-name>
+    f. npm start
+
+4. ng = Angular: It’s just a short command name chosen by the Angular
+   team. ng is the Angular CLI command-line interface tool used to create, manage, build, and serve Angular applications.
+
+5. What Does ng Do?
+   a. It is used to:
+   b. Create Angular projects
+   c. Generate components
+   d. Run development server
+   e. Build project
+   f. Run tests
+   g. Manage Angular apps
+
+   📌 Common ng Commands
+   a. ng new my-app - create project 
+   b. start development server - ng serve
+   c. ng generate component home or ng g c home 
+   d. ng build - build for production
