@@ -1,0 +1,105 @@
+input()
+-------
+
+input() - child component me value receive karta hai jo parent child component ko value bhejta hai. 
+
+like parent bhejega name=Abhishek
+
+//step 1 
+<app-child [name]= "'Abhishek Anand'"> </app-child>
+
+//step 2  ab child ko name receive karna hai and show karna hai 
+
+import {component,input} from "@angular/core";
+
+@Component({
+  selector: 'app-child',
+  standalone: true,
+  template: `
+    <p>This is child component</p>
+    <h2>Name: {{ name() }}</h2>
+  `,
+})
+export class Child {
+
+  // 👇 Modern Signal Input
+  name = input<string>();
+}
+
+input() ek signal return karta hai.
+
+======================================================
+//Example 2, parent will change value and that will be seen in child component
+//a
+parentValue = 10;
+
+  increase(){
+    this.parentValue+=5;
+  }
+
+//b
+<button (click)="increase()">Increase</button>
+<my-profile [parentValue]="parentValue"></my-profile>
+
+//c
+export class Profile{
+parentValue=input<number>(0);
+}
+=======================================
+
+Required Input (input.required())
+
+-value = input(0);
+Isme default value thi (0).
+Matlab agar parent kuch na bheje, tab bhi chalega.
+
+-🔥 Ab Problem:
+Kabhi kabhi hume chahiye:
+Parent MUST value bheje.
+Agar nahi bheje → error aaye.
+Iske liye use hota hai:
+input.required<Type>()
+
+-export class ChildComponent {
+  // Now this input is REQUIRED
+  value = input.required<number>();
+}
+
+agar parent value na bheje to error aayega. 
+
+Why use input.required()?
+
+Answer:
+It ensures compile-time safety and forces parent component to pass required data, avoiding undefined errors.
+
+=======================================
+
+//leaving some topics.
+
+//Model input 
+-It allows  a child component to receive data from parent and  update the data and sync change back to parent.
+model() Angular ka two-way binding signal input hai.
+Matlab:
+👉 Parent se value bhi lega
+👉 Parent ko value wapas bhi bhej sakta hai
+👉 Automatic [( )] support deta hai
+
+🔹 2️⃣ Why we use model()?
+-Jab child component ko:
+-Parent ki value change karni ho
+-Aur change automatically parent me reflect ho
+-Tab model() use karte hain.
+
+🔥 Important Rule
+
+model() use karte time parent me:
+
+[(parentValue)]
+Ye banana in a box syntax hai 🍌📦
+Use karna zaroori hai.
+Agar sirf [parentValue] likh diya
+To two way binding nahi chalegi.q ki parent ke pass latest value hoga hi nhi.
+
+//check Example
+
+so input se sirf parent value change karega tho child me dikhega but model se child value change karega tho parent me v dikhega.

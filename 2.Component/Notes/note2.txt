@@ -1,0 +1,162 @@
+Component Selector 
+------------------
+
+🔥 What Are Component Selectors?
+
+A selector tells Angular:
+
+"Which HTML element should create this component?"
+
+Every component defines a CSS selector that determines how the component is used:
+
+@Component({
+  selector: 'profile-photo',
+  ...
+})
+export class ProfilePhoto { }
+
+==================================
+You use a component by creating a matching HTML element in the templates of other components:
+
+@Component({
+  template: `
+    <profile-photo />
+    <button>Upload a new profile photo</button>`,
+  ...,
+})
+export class UserProfile { }
+
+======================================
+
+Types of selectors
+------------------
+
+1. Element selector (most common)
+
+selector: 'app-profile'
+
+
+Used like:
+
+<app-profile></app-profile>
+
+
+2. Attribute selector
+
+selector: '[appProfile]'
+
+
+Used like:
+
+<div appProfile></div>
+
+3. Class selector (rare in real projects)
+
+selector: '.appProfile'
+=================================================================================================
+ 
+
+## 👉 Why do we use `app-` prefix in selectors?
+
+Short and clear answer 👇
+
+### ✅ To avoid HTML conflicts.
+
+Angular component selectors become **custom HTML tags**.
+
+Example:
+
+```ts
+selector: 'app-profile'
+```
+
+Used like:
+
+```html
+<app-profile></app-profile>
+```
+
+If you just wrote:
+
+```ts
+selector: 'profile'
+```
+
+It could conflict with:
+
+* Future HTML standard tags
+* Third-party libraries
+* Web components
+
+---
+
+# 🔹 Why specifically `app-`?
+
+When Angular CLI creates a project, it sets a **prefix** in:
+
+```
+angular.json
+```
+
+You’ll see something like:
+
+```json
+"prefix": "app"
+```
+
+That means:
+
+All generated components will start with:
+
+```
+app-
+```
+
+Example:
+
+* app-root
+* app-profile
+* app-dashboard
+
+---
+
+# 🔥 Can You Change It?
+
+Yes.
+
+In `angular.json`:
+
+```json
+"prefix": "my"
+```
+
+Then new components will be:
+
+```
+my-profile
+my-dashboard
+```
+
+---
+
+# 🎯 Real Reason (Interview Answer)
+
+If interviewer asks:
+
+> Why do we use `app-` prefix?
+
+You say:
+
+“Angular recommends prefixing selectors to avoid name collisions with standard HTML elements and third-party components.”
+
+That’s enough.
+
+---
+
+Very simple concept. Not deep.
+Now tell me — are you preparing seriously for Angular interview or just exploring? 😄
+
+
+
+
+

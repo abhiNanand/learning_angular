@@ -1,0 +1,90 @@
+Component Lifecycle
+-------------------
+
+🔹 2️⃣ Angular Component ka lifecycle flow
+
+Basic flow ye hota hai:
+1.Constructor
+2.ngOnChanges
+3.ngOnInit
+4.ngOnDestory 
+
+3️⃣ Ye kyun zaroori hai?
+Real apps me tumhe karna hota hai:
+API call kab karni?
+Data kab load karna?
+Cleanup kab karna?
+Subscription kab remove karna?
+Ye sab lifecycle hooks me hota hai.
+
+1️⃣ Constructor
+Meaning:
+Component ka constructor tab chalta hai jab class ka object create hota hai.
+Purpose:
+-Dependency Injection (services inject karne ke liye)
+-Basic initialization
+
+constructor(private userService: UserService) {
+  console.log("Constructor called");
+}
+
+=================
+2️⃣ ngOnChanges
+Meaning:
+Ye tab call hota hai jab @Input() property ki value change hoti hai.
+Kab use karein?
+Jab parent component se value aaye
+Aur aapko detect karna ho ki value change hui hai
+👉 Ye ngOnInit se pehle bhi call ho sakta hai agar input aaye.
+
+3️⃣ ngOnInit
+
+Meaning:
+Component fully initialize hone ke baad sirf ek baar call hota hai.
+ngOnInit() {
+  console.log("Component initialized");
+}
+Yaha kya likhte hain?
+API call
+Initial data load
+Setup logic
+👉 Most common lifecycle hook hai.
+ngOnInit tab chalta hai jab component screen par dikhne ke liye ready ho jata hai.
+
+4️⃣ ngOnDestroy
+Meaning:
+Component destroy hone se pehle call hota hai.
+ngOnDestroy() {
+  console.log("Component destroyed");
+}
+Kab useful hai?
+Subscription unsubscribe karna
+Interval clear karna
+Memory leak prevent karna
+============================
+
+| Hook        | Kab Chalta Hai         | Kitni Baar |
+| ----------- | ---------------------- | ---------- |
+| Constructor | Object create hone par | 1 baar     |
+| ngOnChanges | Input change hone par  | Multiple   |
+| ngOnInit    | Initialization ke baad | 1 baar     |
+| ngOnDestroy | Destroy hone se pehle  | 1 baar     |
+
+=================================================================================================================
+Summary
+link
+Phase	Method	Summary
+Creation	constructor	Standard JavaScript class constructor . Runs when Angular instantiates the component.
+Change
+Detection
+
+ngOnInit	                         Runs once after Angular has initialized all the component's inputs.
+ngOnChanges	                       Runs every time the component's inputs have changed.
+ngDoCheck	                         Runs every time this component is checked for changes.
+ngAfterContentInit	               Runs once after the component's content has been initialized.
+ngAfterContentChecked	             Runs every time this component content has been checked for changes.
+ngAfterViewInit	                   Runs once after the component's view has been initialized.
+ngAfterViewChecked	               Runs every time the component's view has been checked for changes.
+Rendering	              afterNextRender	Runs once the next time that all components have been rendered to the DOM.
+afterEveryRender	                Runs every time all components have been rendered to the DOM.
+Destruction	ngOnDestroy	Runs once before the component is destroyed.

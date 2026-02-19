@@ -1,0 +1,28 @@
+@Component({
+  selector: 'profile-photo',
+  template: `<img src="profile-photo.jpg" alt="Your profile photo" />`,
+})
+
+(Meta Data) - object passed to the components are called meta data. eg. selector , template.
+
+Using components
+-----------------
+Imports in the @Component decorator
+To use a component, directive, or pipe, you must add it to the imports array in the @Component decorator:
+import {ProfilePhoto} from './profile-photo';
+@Component({
+  // Import the `ProfilePhoto` component in
+  // order to use it in this component's template.
+ imports: [ProfilePhoto]
+  /* ... */
+})
+export class UserProfile {}
+
+and we will use <profile-component/> inside html template;
+=================================================================================================
+
+ 
+
+
+
+

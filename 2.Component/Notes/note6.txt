@@ -1,0 +1,133 @@
+Content projection with ng-content
+----------------------------------
+
+📌 PART 1: Content Projection (ng-content) Kya Hai?
+Simple language me:
+👉 Jab parent component ka content child component ke andar display hota hai
+use bolte hain Content Projection
+
+Angular me ye kaam karta hai:
+
+<ng-content></ng-content>
+
+====================================================================================================================
+
+🔹 Problem Pehle Samjho (Why we need it?)
+
+Socho tum ek reusable card component bana rahe ho.
+
+Child component:
+
+@Component({
+  selector: 'my-card',
+  template: `
+    <div class="card">
+      <h2>Card Title</h2>
+      <p>This is fixed content</p>
+    </div>
+  `
+})
+export class MyCard {}
+
+
+Parent:
+
+<my-card></my-card>
+
+
+Ab problem kya hai?
+
+👉 Card ke andar ka content fixed hai
+👉 Parent apna custom content nahi bhej sakta
+
+Ye flexible nahi hai ❌
+
+===================================================================================================================
+
+🔹 Solution: ng-content
+
+Child component:
+
+@Component({
+  selector: 'my-card',
+  template: `
+    <div class="card">
+      <h2>Card Title</h2>
+      <ng-content></ng-content>
+    </div>
+  `
+})
+export class MyCard {}
+
+
+Parent:
+
+<my-card>
+  <p>This content comes from parent</p>
+</my-card>
+
+👉 Yha pr Parent ka <p> tag child ke <ng-content> ki jagah insert ho gaya.
+==============================================================================================================
+📌 PART 2: Multiple Slots Content Projection (select ke saath)
+
+Pehle jo humne dekha tha:
+<ng-content></ng-content>
+
+Ye single slot tha.
+Matlab parent ka saara content ek hi jagah chala jaata hai.
+🔴 Problem
+Agar tum card me alag alag jagah chahte ho:
+Title alag
+Body alag
+Footer alag
+To single <ng-content> kaam nahi karega.
+
+----------------------------------------------------------
+<ng-content/> - resusable component ke leye kaam aatey hai. 
+
+Solution: Multiple Slots
+Angular allow karta hai multiple <ng-content> with select
+
+example: 
+🔹 Parent Component
+<my-card>
+
+  <h2 card-title>My Custom Title</h2>
+
+  <p>This is main content</p>
+
+  <button card-footer>Save</button>
+
+</my-card>
+
+//Child component 
+@Component({
+  selector: 'my-card',
+  template: `
+    <div class="card">
+
+      <div class="header">
+        <ng-content select="[card-title]"></ng-content>
+      </div>
+
+      <div class="body">
+        <ng-content></ng-content>
+      </div>
+
+      <div class="footer">
+        <ng-content select="[card-footer]"></ng-content>
+      </div>
+
+    </div>
+  `
+})
+export class MyCard {}
+
+===================================================================================================================
+🧠 Important Rule
+select="[attributeName]"
+
+Ye attribute selector jaisa kaam karta hai.
+Parent me:
+<h2 card-title>
+====================================================================================================================

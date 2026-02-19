@@ -1,0 +1,69 @@
+Styling
+-------
+
+
+@Component({
+  selector: 'profile-photo',
+  template: `<img src="profile-photo.jpg" alt="Your profile photo" />`,
+  styles: `
+    img {
+      border-radius: 50%;
+    }
+  `,
+})
+export class ProfilePhoto {}
+
+=================================================================================================
+
+We can also use styleUrl 
+------------------------
+
+@Component({
+  selector: 'profile-photo',
+  templateUrl: 'profile-photo.html',
+  styleUrl: 'profile-photo.css',
+})
+export class ProfilePhoto {}
+================================================================================================
+
+Style Scooping
+--------------
+
+Style scoping means:
+CSS written inside a component only affects that component — not the whole app.
+
+🟢 Example
+profile.component.ts
+@Component({
+  selector: 'app-profile',
+  template: `<h2>Profile</h2>`,
+  styleUrls: ['./profile.css']
+})
+export class Profile {}
+
+profile.css
+h2 {
+  color: red;
+}
+
+
+👉 This h2 will turn red
+👉 But ONLY inside app-profile
+
+Other h2 in app will not change.
+🧠 How Angular Does This Internally?
+Angular adds a unique attribute like:
+<h2 _ngcontent-abx-123>Profile</h2>
+And modifies CSS to:
+h2[_ngcontent-abx-123] {
+  color: red;
+}
+So CSS applies only to that component.
+This is called View Encapsulation.
+
+=================================================================================================
+
+🔵 Types of Style Encapsulation
+Angular has 3 modes.
+
+//kuch topic left hai.
