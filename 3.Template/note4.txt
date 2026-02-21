@@ -1,0 +1,129 @@
+Control flow
+------------
+
+1️⃣ Control Flow kya hota hai?
+
+Control flow ka matlab:
+👉 Condition ke basis pe HTML show ya hide karna
+👉 List ko repeat karna
+👉 Switch case chalana
+
+Angular ke new version me use hota hai:
+
+@if
+@for
+@switch
+
+2️⃣ Basic @if Syntax
+@if (condition) {
+  HTML content
+}
+
+🔹 3️⃣ Simple Example
+Component
+export class App {
+  isLoggedIn = true;
+}
+
+@if(LoggedIn){
+  <p>Welcome</p>
+}
+@else {
+  <p>Please login</p>
+}
+
+🔥 Old Way vs New Way
+Old Angular:
+*ngIf
+New Angular:
+@if
+
+else if v hota hai
+========================================================================================
+📌 PART 2: @for – List ko repeat kaise karte hain
+--------------------------------------------------
+
+🔹 1️⃣ @for kya karta hai?
+
+👉 Array ke items ko loop karta hai
+👉 Har item ke liye HTML generate karta hai
+
+Ye modern Angular ka replacement hai *ngFor ka.
+2️⃣ Basic Syntax
+@for (item of items; track item) {
+  HTML content
+}
+
+🔹 3️⃣ Simple Example
+Component
+export class App {
+  fruits = ['Apple', 'Banana', 'Mango'];
+}
+
+Template
+<ul>
+  @for (fruit of fruits; track fruit) {
+    <li>{{ fruit }}</li>
+  }
+</ul>
+
+🔥 4️⃣ track kyun use karte hain?
+
+Angular ko batate hain:
+
+👉 Kaunsa item unique hai
+👉 Taaki performance better ho
+👉 DOM unnecessary re-render na kare
+
+5️⃣ Index bhi use kar sakte ho
+@for (fruit of fruits; track fruit; let i = $index) {
+  <li>{{ i }} - {{ fruit }}</li>
+}
+
+If track is not used in For, Angular tracks items by index. When the list changes, Angular may re-render the entire DOM list instead of updating only the changed items, which can affect performance.
+
+Contextual variables in @for blocks
+link
+Inside @for blocks, several implicit variables are always available:
+
+Variable	Meaning
+$count	Number of items in a collection iterated over
+$index	Index of the current row
+$first	Whether the current row is the first row
+$last	Whether the current row is the last row
+$even	Whether the current row index is even
+$odd	Whether the current row index is odd
+
+===================================================
+📌 PART 3: @empty – Jab list empty ho tab kya show kare
+🔹 1️⃣ Problem Samjho
+
+Agar tumhare paas list hai:
+
+fruits = [];
+
+
+Aur template me:
+
+@for (fruit of fruits; track fruit) {
+  <li>{{ fruit }}</li>
+}
+
+
+To kya hoga?
+
+👉 Kuch bhi render nahi hoga ❌
+User ko blank screen dikhegi.
+
+Ye achha UX nahi hai.
+
+🔥 Solution: @empty
+
+Angular new control flow me @empty block deta hai.
+
+🔹 2️⃣ Basic Syntax
+@for (item of items; track item) {
+  HTML for each item
+} @empty {
+  HTML when list is empty
+}

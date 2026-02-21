@@ -1,0 +1,36 @@
+Variables in templates
+---------------------
+two types
+1. local template Variables
+2. template reference variable.
+
+Local template variables with @let
+----------------------------------
+@let use to declare variable. 
+@let name = user.name;
+Each @let block can declare exactly one variable. You cannot declare multiple variables in the same block with a comma.
+
+1️⃣ Template Reference Variable (#)
+👉 Ye HTML element ya component ko directly template me access karne ke liye use hota hai.
+
+🔵 Step 1: Simple HTML samjho
+Normal HTML me:
+<input type="text">
+Ye sirf ek input box hai.
+
+🔵 Step 2: Ab Angular me # lagao
+<input type="text" #myInput>
+Ab kya hua?
+👉 #myInput ek variable ban gaya
+👉 Ye variable is input box ko represent karta hai
+
+🔵 Step 3: Isko use kaise karein?
+<input type="text" #myInput>
+<button (click)="show(myInput.value)">Show</button>
+
+Aur component me:
+
+show(value: string) {
+  console.log(value);
+}
+

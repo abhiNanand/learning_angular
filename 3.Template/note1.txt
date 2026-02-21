@@ -1,0 +1,17 @@
+Template 
+--------
+
+Template are based on html syntax with additional features such as build in template, data binding, event listing, variable and more.
+
+Angular compiles templates into JavaScript in order to build up an internal understanding of your application. 
+
+Differences from standard HTML
+------------------------------
+Some differences between templates and standard HTML syntax include:
+1.Comments in the template source code are not included in the rendered output
+2.Component and directive elements can be self-closed (e.g., <UserProfile />)
+3.Attributes with certain characters (i.e., [], (), etc.) have special meaning to Angular. See binding docs and adding event listeners docs for more information.
+4.The @ character has a special meaning to Angular for adding dynamic behavior, such as control flow, to templates.
+5.Angular ignores and collapses unnecessary whitespace characters.
+6. Angular does not support <script> element in templates.
+

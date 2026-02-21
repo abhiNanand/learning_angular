@@ -88,3 +88,19 @@ ngAfterViewChecked	               Runs every time the component's view has been 
 Rendering	              afterNextRender	Runs once the next time that all components have been rendered to the DOM.
 afterEveryRender	                Runs every time all components have been rendered to the DOM.
 Destruction	ngOnDestroy	Runs once before the component is destroyed.
+
+=============================================================
+Example: 
+@Component({
+  /* ... */
+})
+export class UserProfile {
+  name = input('');
+  ngOnChanges(changes: SimpleChanges<UserProfile>) {
+    if (changes.name) {
+      console.log(`Previous: ${changes.name.previousValue}`);
+      console.log(`Current: ${changes.name.currentValue}`);
+      console.log(`Is first ${changes.name.firstChange}`);
+    }
+  }
+}

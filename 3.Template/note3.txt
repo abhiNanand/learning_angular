@@ -1,0 +1,35 @@
+Adding Event Listeners 
+----------------------
+
+When you want to add event listeners to an HTML element, you wrap the event with parentheses, (), which allows you to specify a listener statement.
+ template: `
+    <input type="text" (keyup)="updateField()" />
+  `,
+
+Syntax:
+(eventName)="functionName()"
+
+example2
+<p>Count: {{ count }}</p>
+<button (click)="increase()">Increase</button>
+
+4️⃣ $event kya hota hai?
+
+$event = browser ka actual event object
+
+Isme hota hai:
+event.target
+event.type
+event.key
+etc.
+
+export class App {
+  text = "";
+
+  onInput(event: any) {
+    this.text = event.target.value;
+  }
+}
+Template:
+<input (input)="onInput($event)">
+<p>You typed: {{ text }}</p>

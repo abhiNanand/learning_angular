@@ -1,0 +1,42 @@
+Binding dynamic text, properties and attributes
+-----------------------------------------------
+
+In Angular, a binding creates a dynamic connection between a component's template and its data. This connection ensures that changes to the component's data automatically update the rendered template.
+
+Render dynamic text with text interpolation link
+------------------------------------------------
+1. We can use dynamic text in templates with double curley braces. This is called text interpolaration.
+example 
+@Component({
+  template: `
+    <p>Your color preference is {{ theme }}.</p>
+  `,
+})
+export class App {
+  theme = 'dark';
+}
+
+{{}} - this is interpolaration
+---------
+
+📌 PART 2: Property Binding [property] kaise kaam karta hai
+🔹 1️⃣ Property Binding kya hota hai?
+
+Jab tum HTML element ki property ko dynamically set karte ho
+to use bolte hain Property Binding.
+Syntax:
+[propertyName]="value"
+
+🔹 2️⃣ Simple Example
+🔹 Component
+export class App {
+  isDisabled = true;
+}
+🔹 Template
+<button [disabled]="isDisabled">Click Me</button>
+
+===================================================================
+
+ek component se dushre complete bhejney ke leye v [] use kartey hai 
+
+<my-listbox [value]="mySelection()" />

@@ -1,0 +1,47 @@
+Pipes
+-----
+
+Pipe - Pipe is a operator that transform data in template.
+        Original value ko change nahi karta
+
+🔹 2️⃣ Pipe ka Syntax
+{{value | pipeName}}
+| - this operator is called pipe operator.
+pipeName - kaun sa transformation karna hai. 
+
+Pipe sirf view (HTML template) me kaam karta hai —
+Component ke data ko change nahi karta, sirf display change karta hai.
+
+✅ 3️⃣ Example 1 – Uppercase Pipe
+🟢 Component (TS)
+name="abhishek"
+
+🟢 Template (HTML)
+{{name | uppercase}}
+ABHISHEK
+👉 Original value "abhishek" hi rahegi
+👉 Sirf display change hoga
+
+<p>{{ name | lowercase }}</p>
+
+//combining multiple pipes
+<p>The event will occur on {{ scheduledOn | date | uppercase }}.</p>
+
+Passing parameters to pipes
+---------------------------
+use : to pass parameters
+<p>The event will occur at {{ scheduledOn | date: 'hh:mm' }}.</p>
+How pipes work
+link
+Conceptually, pipes are functions that accept an input value and return a transformed value.
+
+=====================================================================================
+
+Custom Pipe 
+-----------
+🔹 Step 1: Custom Pipe Kya Hota Hai?
+
+Custom pipe =
+👉 Jo pipe tum khud banate ho
+👉 Apni logic ke saath
+👉 Template me use karne ke liye
